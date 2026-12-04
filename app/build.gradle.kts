@@ -21,18 +21,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    signingConfigs {
-        create("debugConfig") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
-
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("debugConfig")
+            // Use AGP's generated default debug keystore; do not require a checked-in key.
         }
         release {
             isMinifyEnabled = true
@@ -41,7 +32,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debugConfig")
+            // CI builds are installable test builds. Replace with a private release key
+            // before publishing to an app store.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
