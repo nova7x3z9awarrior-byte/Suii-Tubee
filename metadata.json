@@ -1,0 +1,6 @@
+{
+  "name": "NewTube",
+  "description": "Advanced mobile-first YouTube video streaming, background playback, and offline downloads client for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

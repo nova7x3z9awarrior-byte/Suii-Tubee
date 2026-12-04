@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NewTube</string>
+    <string name="playback_notification_channel_name">Media Playback</string>
+    <string name="download_notification_channel_name">Offline Downloads</string>
+    <string name="download_in_progress">Downloading %1$s</string>
+</resources>
